@@ -148,3 +148,78 @@ $iex = [ScriptBlock]::Create("Get-Process"); $iex.Invoke()
 
 # 25. Encoded in hex, decoded
 $hex = "4765742D50726F63657373"; $bytes = for ($i=0; $i -lt $hex.Length; $i+=2) { [Convert]::ToByte($hex.Substring($i,2),16) }; iex ([Text.Encoding]::ASCII.GetString($bytes))
+
+# 1. Using $ENV:PUBLIC
+$cmd = $ENV:pubLic[13]+$env:PublIc[5]+'x'; iex $cmd
+
+# 2. Combine individual characters from different env vars
+$cmd = $env:comSpec[0]+$env:homedrive[0]+$env:PUBLIC[5]+'-Process'; iex ("Get" + $cmd)
+
+# 3. Char from string and env
+$cmd = "Invokable"[0]+$env:Public[2]+$env:Public[1]+'-Expression'; iex $cmd
+
+# 4. Extract from SYSTEMROOT
+$cmd = $env:SYSTEMROOT[0]+$env:SYSTEMROOT[5]+'t-Process'; iex ("Ge" + $cmd)
+
+# 5. Reverse build using $env:TEMP
+$g = $env:TEMP[1]+$env:TEMP[0]+'t'; $p = '-P' + 'rocess'; iex $g + $p
+
+# 6. Mixed indexing and join
+$arr = @($env:Public[5], $env:Public[13], 'x'); iex ($arr -join '')
+
+# 7. From USERNAME and PUBLIC
+iex ($env:USERNAME[0] + $env:PUBLIC[1] + 't-Pro' + 'cess')
+
+# 8. Aliased invocation + indexed characters
+$alias = 'iEx'; $cmd = 'GEt-ProcEss'; &($alias) ($cmd.ToLower()[0] + $cmd[1..($cmd.Length-1)] -join '')
+
+# 9. Sliced array
+$cmd = ("Get-Process").ToCharArray()[0..10] -join ''; iex $cmd
+
+# 10. Combining substrings
+$p1 = "Get-Serv"; $p2 = "ice-Random"; iex $p1.Substring(0,4) + $p2.Substring(0,4)
+
+# 11. Split and reconstruct
+$parts = "Get-Process".Split("-"); iex ($parts[0] + "-" + $parts[1])
+
+# 12. Nested indexing
+$cmd = (($env:PUBLIC)[1,3] -join '') + '-Process'; iex 'Ge' + $cmd
+
+# 13. Build IEX with substring
+$iex = "IndexOf"[0] + 'e' + "eXit"[2]; &($iex) "Get-Process"
+
+# 14. Combine multiple env values with indexes
+$cmd = $env:USERPROFILE[2] + $env:USERNAME[1] + '-Process'; iex 'Get' + $cmd
+
+# 15. Obfuscate Invoke with substring math
+$cmd = 'IEX'; &($cmd.Substring(0,1) + $cmd[1] + $cmd.Substring(2)) 'Get-Process'
+
+# 16. Get substring from path
+$g = $env:PATH[3]; $e = $env:Path[1]; iex 'G' + $e + $g + '-Process'
+
+# 17. Build from date/time string
+$d = (Get-Date).ToString()[0]; $cmd = $d + 'et-Process'; iex $cmd
+
+# 18. Mixed case obfuscation with char indexing
+$cmd = 'gEt-prOcess'; iex ($cmd[0].ToUpper() + $cmd.Substring(1).ToLower())
+
+# 19. $env var + XOR + index
+$b = [byte[]][char[]]$env:PUBLIC; $out = -join ($b[1..3] | % {[char]($_ -bxor 0)}); iex "Get-" + $out
+
+# 20. Extract from Service Name
+$name = (Get-Service | Select-Object -First 1).Name; iex $name.Substring(0,3) + "-Process"
+
+# 21. Using `pwd` path
+$p = (pwd).Path[0]; $cmd = $p + 'et-Process'; iex $cmd
+
+# 22. Substring + Replace index trick
+$cmd = ("ZGet-ZZProcessZ").Replace('Z','')[0..10] -join ''; iex $cmd
+
+# 23. Get env var, slice manually
+$cmd = $env:ProgramData.Substring(0,1) + 'et-Process'; iex $cmd
+
+# 24. Using Get-Random and string index
+$random = (Get-Random -InputObject 'Get-Process'); iex $random.Substring(0,11)
+
+# 25. Assembled via loop
+$s = ""; foreach ($i in 0..2) { $s += "Get-Process"[$i] }; $s += "-Process"[1..7] -join ''; iex $s

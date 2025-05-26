@@ -3,8 +3,12 @@ author: 1nf3rn0-h
 id: 000001-TMR
 severity: medium
 status: test
-description: 
+description: Detecting on command line is stupid, yet here we are trying to detect obfuscation. This rule tries to detect common powershell obfuscation techniques.
 references: 
+  - https://medium.com/@BehindTheScreens_/detecting-obfuscated-powershell-attacks-using-sysmon-and-the-elk-stack-33a5ce9c0655
+  - https://detection.fyi/sigmahq/sigma/windows/process_creation/proc_creation_win_susp_cli_obfuscation_unicode_img/
+  - https://github.com/t3l3machus/PowerShell-Obfuscation-Bible
+  - https://unit42.paloaltonetworks.com/unit42-pulling-back-the-curtains-on-encodedcommand-powershell-attacks/
 tags:
   - T1027.010
   - Defense Evasion
@@ -25,6 +29,9 @@ detection:
     CommandLine|re: '\.(Substring|Replace|Append|ToCharArray|Reverse)'
   selection_carets:
     CommandLine|re: '((\'|\^|\"|\`|\s+\+\s+|\+|,)+([a-zA-Z]{1,4})){3,}'
-  selection_subs:
-    CommandLine|re: ''
-condition: (selection_b64 or selection_iex or selection_str or selection_carets)
+  selection_env:
+    CommandLine|contains:
+      - '$env:'
+condition: (selection_b64 or selection_iex or selection_str or selection_carets or selection_env)
+falsepositives:
+  - Admin/service account scripts
