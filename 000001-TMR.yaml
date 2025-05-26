@@ -1,0 +1,30 @@
+title: Potential Powershell Command line Obfuscation
+author: 1nf3rn0-h
+id: 000001-TMR
+severity: medium
+status: test
+description: 
+references: 
+tags:
+  - T1027.010
+  - Defense Evasion
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_powershell:
+    Image|endswith: 
+      - powershell.exe
+      - powershell_ise.exe
+      - pwsh.exe
+  selection_b64:
+    CommandLine|re: '(?i)(-|\/)(e|en|enc|FromBase64).*(?:[A-Za-z0-9+\/]{25,}={0,2})'
+  selection_iex:
+    CommandLine|re: '(?i)\b(Invoke-Expression|iex|bxor|Invoke\(\))'
+  selection_str:
+    CommandLine|re: '\.(Substring|Replace|Append|ToCharArray|Reverse)'
+  selection_carets:
+    CommandLine|re: '((\'|\^|\"|\`|\s+\+\s+|\+|,)+([a-zA-Z]{1,4})){3,}'
+  selection_subs:
+    CommandLine|re: ''
+condition: (selection_b64 or selection_iex or selection_str or selection_carets)

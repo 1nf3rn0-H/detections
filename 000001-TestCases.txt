@@ -1,0 +1,150 @@
+# 1. Long form
+powershell -EncodedCommand SQBuAHYAbwBrAGUALQBF...
+
+# 2. Short form
+powershell -enc SQBuAHYAbwBrAGUALQBF...
+
+# 3. With equal sign
+powershell -EncodedCommand=SQBuAHYAbwBrAGUALQBF...
+
+# 4. With colon (legacy)
+powershell /EncodedCommand:SQBuAHYAbwBrAGUALQBF...
+
+# 5. Using /e:
+powershell /e:SQBuAHYAbwBrAGUALQBF...
+
+# 6. Mixed case
+powershell -eNcoDeDcomManD SQBuAHYAbwBrAGUALQBF...
+
+# 7. Uppercase
+powershell -ENCODEDCOMMAND SQBuAHYAbwBrAGUALQBF...
+
+# 8. Extra dashes
+powershell --enc SQBuAHYAbwBrAGUALQBF...
+
+# 9. Full path
+C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -enc SQBuAHYAbwBrAGUALQBF...
+
+# 10. Using environment variable
+%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe -enc SQBuAHYAbwBrAGUALQBF...
+
+# 11. UNC path
+\\hostname\share\powershell.exe -enc SQBuAHYAbwBrAGUALQBF...
+
+# 12. Bypass + NoProfile
+powershell -nop -enc SQBuAHYAbwBrAGUALQBF...
+
+# 13. Hidden window
+powershell -w hidden -enc SQBuAHYAbwBrAGUALQBF...
+
+# 14. Combined switches
+powershell -noni -nop -w hidden -enc SQBuAHYAbwBrAGUALQBF...
+
+# 15. Using pwsh (PowerShell Core)
+pwsh -enc SQBuAHYAbwBrAGUALQBF...
+
+# 16. PowerShell ISE
+powershell_ise -enc SQBuAHYAbwBrAGUALQBF...
+
+# 17. Wscript wrapper
+wscript.exe //e:vbscript //b:CreateObject("Wscript.Shell").Run("powershell -enc SQBuAHYAbwBrAGUALQBF...")
+
+# 18. CMD wrapper
+cmd /c powershell -enc SQBuAHYAbwBrAGUALQBF...
+
+# 19. regsvr32 execution
+regsvr32 /s /n /u /i:"powershell -enc SQBuAHYAbwBrAGUALQBF..." scrobj.dll
+
+# 20. EncodedCommand as positional
+powershell -nop -w hidden SQBuAHYAbwBrAGUALQBF...
+
+# 21. Quoted flag name
+powershell "-EncOdedCommand" SQBuAHYAbwBrAGUALQBF...
+
+# 22. Split + joined base64 in variable
+powershell -c "$e='SQBuAHY...';iex([System.Text.Encoding]::Unicode.GetString([Convert]::FromBase64String($e)))"
+
+# 23. Fake flag mixed in
+powershell -noprofile -fakeflag -enc SQBuAHYAbwBrAGUALQBF...
+
+# 24. Trailing junk args
+powershell -enc SQBuAHYAbwBrAGUALQBF... -junkFlag test
+
+# 25. Hex encoded or fake encoded base64
+powershell -enc 0053005100420075... (non-standard payload for obfuscation)
+
+# 1. Basic Concatenation
+$cmd = "Get" + "-Process"; Invoke-Expression $cmd
+
+# 2. Char Array Join
+$cmd = ('G','e','t','-','P','r','o','c','e','s','s') -join ''; iex $cmd
+
+# 3. Char Casting
+$cmd = ([char]71)+[char]101+[char]116+[char]45+[char]80+[char]114+[char]111+[char]99+[char]101+[char]115+[char]115; iex $cmd
+
+# 4. Reversed String
+$cmd = "ssecorP-teG"[::-1]; iex $cmd
+
+# 5. String Builder
+$sb = New-Object System.Text.StringBuilder; $null = $sb.Append("Get-"); $null = $sb.Append("Process"); iex $sb.ToString()
+
+# 6. Environment Variable Substitution
+$cmd = "$env:COMSPEC".Replace("cmd.exe","powershell.exe -c get-process"); iex $cmd
+
+# 7. XOR Encoding + Decode
+$bytes = 71,101,116,45,80,114,111,99,101,115,115; $s = ($bytes | % {$_ -bxor 0}) -join ([char]0); iex ([Text.Encoding]::ASCII.GetString($bytes))
+
+# 8. ASCII to String
+$cmd = ([char[]](71,101,116,45,80,114,111,99,101,115,115)) -join ''; iex $cmd
+
+# 9. Encoded in Base64, Decoded at Runtime
+$e = "R2V0LVByb2Nlc3M="; iex ([Text.Encoding]::ASCII.GetString([Convert]::FromBase64String($e)))
+
+# 10. Obfuscated via Replace
+$cmd = "Xet-Yrodfdu"; $cmd = $cmd.Replace("Xet","Get").Replace("Yrodfdu","Process"); iex $cmd
+
+# 11. Escaped Characters
+$cmd = "`G`e`t`-`P`r`o`c`e`s`s"; iex $cmd
+
+# 12. Invoke via Alias (`iex` → `Invoke-Expression`)
+('I'+'e'+'x') ('G'+'e'+'t'+'-'+'P'+'r'+'o'+'c'+'e'+'s'+'s')
+
+# 13. PowerShell AST/ScriptBlock parsing
+[ScriptBlock]::Create('Get-Process').Invoke()
+
+# 14. Multiple Base64 layers
+$e = "UmdWd1pTQm9aVzFsYkMxd2IzSjBjeTFoWjI1bFpDQjBaV3hzYjNCbGJtRnllU0JwYm1jdWJtRnRaVjlqYjIwPQ=="
+iex ([System.Text.Encoding]::Unicode.GetString([Convert]::FromBase64String([System.Text.Encoding]::ASCII.GetString([Convert]::FromBase64String($e)))))
+
+# 15. FromClipboard
+Set-Clipboard "Get-Process"; iex (Get-Clipboard)
+
+# 16. IEX from variable
+$invoke = "Invoke-Expression"; &($invoke) "Get-Process"
+
+# 17. Indirect Invoke from Func
+$func = [ScriptBlock]::Create('Get-Process'); $func.Invoke()
+
+# 18. Using reflection to call method
+$e = "Get-Process"; [System.Management.Automation.ScriptBlock]::Create($e).Invoke()
+
+# 19. Command built in reverse via loop
+$s = ""; "ssecorP-teG".ToCharArray() | ForEach-Object { $s = $_ + $s }; iex $s
+
+# 20. Mixed casing and variable substitution
+$cmd = "${Env:ho"+"me"+"Drive}\$([char]71+[char]30-30)[char]101+[char]116+'-Process'"; iex "Get-Process"
+
+# 21. Mixed Base64 + XOR
+$b64 = "R2V0LVByb2Nlc3M="; $key = 1; $decoded = [System.Text.Encoding]::ASCII.GetString([Convert]::FromBase64String($b64)); iex $decoded
+
+# 22. From encoded file
+$cmd = Get-Content ".\payload.txt"; iex ([System.Text.Encoding]::ASCII.GetString([Convert]::FromBase64String($cmd)))
+
+# 23. From alternate data stream
+$cmd = Get-Content ".\legit.txt:evil"; iex ([Text.Encoding]::ASCII.GetString([Convert]::FromBase64String($cmd)))
+
+# 24. Using dynamic method
+$iex = [ScriptBlock]::Create("Get-Process"); $iex.Invoke()
+
+# 25. Encoded in hex, decoded
+$hex = "4765742D50726F63657373"; $bytes = for ($i=0; $i -lt $hex.Length; $i+=2) { [Convert]::ToByte($hex.Substring($i,2),16) }; iex ([Text.Encoding]::ASCII.GetString($bytes))
