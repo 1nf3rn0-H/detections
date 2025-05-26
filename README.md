@@ -1,2 +1,2 @@
-# detections
-A library of detection rules
+# Detections
+An attempt to create a library of some common detection rules
