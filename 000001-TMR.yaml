@@ -32,6 +32,6 @@ detection:
   selection_env:
     CommandLine|contains:
       - '$env:'
-condition: (selection_b64 or selection_iex or selection_str or selection_carets or selection_env)
+condition: selection_powershell and (selection_b64 or selection_iex or selection_str or selection_carets or selection_env)
 falsepositives:
   - Admin/service account scripts
