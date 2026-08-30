@@ -1,0 +1,52 @@
+name: SignalProof
+
+on:
+  pull_request:
+    paths:
+      - "detections/**"
+      - "tests/**"
+      - "signalproof.yml"
+      - "policy.yml"
+  workflow_dispatch:
+    inputs:
+      run_canary:
+        description: Run the approved local Splunk shadow canary
+        type: boolean
+        default: false
+
+jobs:
+  detection-tests:
+    name: Detection tests (local runner)
+    runs-on: [self-hosted, signalproof]
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./integrations/github-action
+        with:
+          # Pin this to the reviewed release used by your organisation.
+          cli-install-command: python -m pip install 'signalproof[runner]==0.1.0'
+
+  splunk-shadow-canary:
+    name: Splunk shadow canary (local runner)
+    if: github.event_name == 'workflow_dispatch' && inputs.run_canary
+    needs: detection-tests
+    runs-on: [self-hosted, signalproof]
+    permissions:
+      contents: read
+    steps:
+      # The live operation intentionally uses the protected default branch,
+      # not arbitrary pull-request code.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the local-canary capability
+        run: python -m pip install 'signalproof[runner]==0.1.0'
+      - name: Execute the isolated Splunk canary
+        run: signalproof canary run . --environment splunk-staging
