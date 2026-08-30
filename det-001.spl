@@ -1,0 +1,1 @@
+| search index=* proc_name="cmd.exe" cmdline="-enc"
