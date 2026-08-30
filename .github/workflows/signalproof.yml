@@ -34,7 +34,7 @@ jobs:
     name: Splunk shadow canary (local runner)
     if: github.event_name == 'workflow_dispatch' && inputs.run_canary
     needs: detection-tests
-    runs-on: [self-hosted, signalproof]
+    runs-on: self-hosted
     permissions:
       contents: read
     steps:
